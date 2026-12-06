@@ -4079,8 +4079,10 @@ body {
 .edit-chapter-btn[hidden] { display: none; }
 
 /* admin "Sửa" form (app.js onEditChapterStart) */
-.chapter-edit-form { display: flex; flex-direction: column; gap: 1rem; }
-.chapter-edit-form textarea { resize: vertical; font-family: var(--font-body); font-size: 1.05rem; line-height: 1.6; }
+.chapter-edit-form { display: flex; flex-direction: column; gap: 1rem; font-family: var(--font-ui); }
+.chapter-edit-form textarea { resize: vertical; font-size: 1.05rem; line-height: 1.6; }
+/* page titles of the non-diary pages (Đã lưu, Hộp thư, Người dùng) are interface, not diary text */
+.saved-page .chapter-title, .admin-inbox .chapter-title, .admin-users .chapter-title { font-family: var(--font-ui); }
 .chapter-edit-actions { display: flex; justify-content: flex-end; gap: .6rem; }
 .chapter-edit-actions .save-chapter-btn { width: auto; padding: 0 1.1rem; }
 
