@@ -170,10 +170,11 @@
     pop.setAttribute('aria-labelledby', 'glossTitle');
     pop.hidden = true;
     pop.innerHTML =
-      '<button type="button" class="gloss-close" aria-label="Đóng">' + CLOSE_X_SVG + '</button>' +
-      '<p class="gloss-kicker">Giải thích</p>' +
-      '<h4 class="gloss-title" id="glossTitle"></h4>' +
-      '<div class="gloss-content"></div>';
+      '<div class="gloss-head">' +
+        '<div><p class="gloss-kicker">Giải thích</p><h4 class="gloss-title" id="glossTitle"></h4></div>' +
+        '<button type="button" class="gloss-close" aria-label="Đóng">' + CLOSE_X_SVG + '</button>' +
+      '</div>' +
+      '<div class="gloss-body"><div class="gloss-content"></div></div>';
     pop.querySelector('.gloss-close').addEventListener('click', function () { closeGloss(true); });
     document.body.appendChild(pop);
     return pop;
@@ -200,7 +201,7 @@
     }
     pop.querySelector('.gloss-content').innerHTML = html;
     pop.classList.toggle('gloss-wide', !!(g.list || g.image));
-    pop.scrollTop = 0;
+    pop.querySelector('.gloss-body').scrollTop = 0;
     pop.hidden = false;
     positionGloss();
     var img = pop.querySelector('.gloss-img');
@@ -218,17 +219,24 @@
   // Below the word if it fits, else above, else on the roomier side with a
   // scrollable height; kept inside the viewport horizontally. Closes once
   // the word scrolls out of view or is no longer on the page.
-  function positionGloss() {
+  var GLOSS_SHEET_MQ = window.matchMedia('(max-width: 560px)');   // phones: bottom sheet (styles.css)
+  function positionGloss(ev) {
     var pop = document.getElementById('glossPop');
     if (!pop || pop.hidden || !_glossAnchor) return;
+    if (ev && ev.type === 'scroll' && ev.target.nodeType === 1 && pop.contains(ev.target)) return;   // its own scrolling
     if (!_glossAnchor.isConnected) { closeGloss(false); return; }
+    if (GLOSS_SHEET_MQ.matches) { pop.style.top = pop.style.left = pop.style.maxHeight = ''; return; }
     var r = _glossAnchor.getBoundingClientRect();
     var vw = document.documentElement.clientWidth, vh = window.innerHeight, gap = 10, edge = 12;
     if (r.bottom < 0 || r.top > vh) { closeGloss(false); return; }
-    pop.style.maxHeight = '';
-    var h = pop.offsetHeight, w = pop.offsetWidth;
+    // natural height = header + whole body, capped by the CSS max-height
+    var body = pop.querySelector('.gloss-body');
+    var natural = pop.offsetHeight - body.clientHeight + body.scrollHeight;
+    var h = Math.min(natural, parseFloat(getComputedStyle(pop).getPropertyValue('--gloss-max')) || natural);
+    var w = pop.offsetWidth;
     var below = vh - r.bottom - gap - edge, above = r.top - gap - edge;
     var top;
+    pop.style.maxHeight = '';
     if (h <= below) top = r.bottom + gap;
     else if (h <= above) top = r.top - gap - h;
     else if (below >= above) { pop.style.maxHeight = below + 'px'; top = r.bottom + gap; }
