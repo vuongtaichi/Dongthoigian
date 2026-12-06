@@ -3363,21 +3363,46 @@
     var form = document.createElement('form');
     form.className = 'entry-card chapter-edit-form';
     form.innerHTML =
-      '<label class="profile-field">Tiêu đề<input name="title" class="auth-input" maxlength="300" required></label>' +
-      '<label class="profile-field">Nội dung (mỗi dòng là một đoạn)<textarea name="intro" class="auth-input" rows="18" required></textarea></label>' +
-      '<label class="profile-field">Chữ ký<input name="signature" class="auth-input" maxlength="300"></label>' +
-      '<label class="profile-field">Ghi chú (mỗi dòng là một đoạn)<textarea name="ps" class="auth-input" rows="5"></textarea></label>' +
-      '<div class="chapter-edit-actions">' +
-        '<button type="button" class="save-chapter-btn" data-action="edit-chapter-cancel">Huỷ</button>' +
-        '<button type="submit" class="auth-btn">Lưu</button>' +
+      '<p class="ce-head">Đang sửa · ' + escapeHtml(kickerOf(ch)) + '</p>' +
+      '<label class="ce-field"><span class="ce-label">Tiêu đề</span>' +
+        '<input name="title" class="ce-input ce-title" maxlength="300" required></label>' +
+      '<label class="ce-field"><span class="ce-label">Nội dung <span class="ce-count" data-for="intro"></span></span>' +
+        '<textarea name="intro" class="ce-input ce-text" rows="6" required></textarea>' +
+        '<span class="ce-hint">Mỗi dòng là một đoạn.</span></label>' +
+      '<label class="ce-field"><span class="ce-label">Chữ ký</span>' +
+        '<input name="signature" class="ce-input ce-sig" maxlength="300"></label>' +
+      '<label class="ce-field"><span class="ce-label">Ghi chú <span class="ce-count" data-for="ps"></span></span>' +
+        '<textarea name="ps" class="ce-input ce-text" rows="2"></textarea></label>' +
+      '<div class="ce-bar">' +
+        '<span class="ce-status" aria-live="polite"></span>' +
+        '<button type="button" class="ce-cancel" data-action="edit-chapter-cancel">Huỷ</button>' +
+        '<button type="submit" class="auth-btn ce-save">Lưu</button>' +
       '</div>';
     var el = form.elements;
     el.title.value = ch.title;
     el.intro.value = ch.intro.join('\n\n');
     el.signature.value = ch.signature || '';
     el.ps.value = (ch.ps || []).join('\n\n');
-    form.addEventListener('input', function () { form.setAttribute('data-dirty', ''); });
+    // textareas grow with their text (no inner scrollbar); paragraph counts follow
+    function fit(t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; }
+    function counts() {
+      Array.prototype.forEach.call(form.querySelectorAll('.ce-count'), function (c) {
+        var n = editLines(el[c.getAttribute('data-for')].value).length;
+        c.textContent = n ? '· ' + n + ' đoạn' : '';
+      });
+    }
+    form.addEventListener('input', function (ev) {
+      form.setAttribute('data-dirty', '');
+      form.querySelector('.ce-status').textContent = 'Chưa lưu';
+      if (ev.target.tagName === 'TEXTAREA') fit(ev.target);
+      counts();
+    });
+    form.addEventListener('keydown', function (ev) {   // Ctrl/⌘+S saves
+      if ((ev.ctrlKey || ev.metaKey) && (ev.key === 's' || ev.key === 'S')) { ev.preventDefault(); form.requestSubmit(); }
+    });
     art.querySelector('.chapter-hero').after(form);
+    Array.prototype.forEach.call(form.querySelectorAll('textarea'), fit);
+    counts();
     syncEditChapterBtn();
     el.intro.focus({ preventScroll: true });
   }
