@@ -57,14 +57,13 @@
 
   --shadow: 0 8px 28px rgba(15, 27, 51, 0.10);
 
-  /* 'Times New Roman' sits before Georgia on purpose: Georgia's Windows
-     build is missing composed glyphs for several Vietnamese tone-mark
-     combinations, so Chrome fakes them by stitching the base letter and
-     the mark together as two glyphs — and mispositions the mark when it
-     does. Times New Roman (and Segoe UI, in the UI stack) both have full,
-     correctly-composed Vietnamese coverage on Windows. */
-  --font-body: 'Times New Roman', Georgia, 'Iowan Old Style', serif;
+  /* One font for the whole site (2026-12-06, user's choice): the diary text
+     uses the interface stack too. --font-body is kept as its own token so the
+     diary can get a different font again by changing this one line (it was
+     'Times New Roman', Georgia, serif — Times before Georgia, whose Windows
+     build mispositions Vietnamese tone marks). */
   --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-body: var(--font-ui);
 }
 
 /* Dark theme: applied automatically when the OS/browser prefers dark
@@ -731,6 +730,9 @@ body {
   vertical-align: middle;
 }
 .sidebar-footer .visit-count svg { flex: 0 0 auto; width: 1em; height: 1em; }
+/* the eye says "views": the words would push the links onto two lines */
+.sidebar-footer .visit-count-label { display: none; }
+.sidebar-footer-links { white-space: nowrap; }
 
 .drawer-toggle {
   display: none;
@@ -1631,7 +1633,6 @@ body {
   .sidebar-footer-links { font-size: .78rem; gap: .35rem; }
   .sidebar-footer .copyright { font-size: .78rem; }
   .sidebar-footer .visit-count { margin-left: .3rem; padding: .05rem .45rem; font-size: .72rem; }
-  .sidebar-footer .visit-count-label { display: none; }
 }
 
 :focus-visible {
