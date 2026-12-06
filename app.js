@@ -802,6 +802,8 @@
     // would clobber the saved admin-inbox route before refresh() gets a
     // chance to redirect into it.
     var silent = !!(opts && opts.silent);
+    if (!(opts && opts.force) && readerEl.querySelector('.chapter-edit-form[data-dirty]') &&
+        !window.confirm('Bỏ các thay đổi chưa lưu?')) return;
     var t = topicOf(id);
     if (t !== -1 && t !== _topic) setTopic(t);
     var idx = chapters.findIndex(function (c) { return c.id === id; });
@@ -815,7 +817,7 @@
     html += '<p class="chapter-kicker">' + escapeHtml(kickerOf(ch)) + '</p>';
     html += '<h2 class="chapter-title">' + escapeHtml(ch.title) + '</h2>';
     html += '<div class="chapter-lead"><hr class="chapter-lead-rule">' +
-      '<div class="chapter-tools">' + (sb ? saveChapterBtnHtml() : '') + textSizeControlHtml() + '</div></div>';
+      '<div class="chapter-tools">' + (sb ? saveChapterBtnHtml() + editChapterBtnHtml() : '') + textSizeControlHtml() + '</div></div>';
     html += '</header>';
 
     html += factsHtml(ch);
@@ -885,6 +887,7 @@
     readerEl.setAttribute('data-chapter-id', ch.id);
     applyTextScale();   // fill in the new control's % and disabled states
     syncSaveChapterBtn();
+    syncEditChapterBtn();
     hideQuotePop();
     updateFloatNav(idx);
     setChapterBar(idx);
@@ -3309,6 +3312,106 @@
     if (m) m.hidden = true;
   }
 
+  // -- admin chapter editing ("Sửa") --
+  // Edits are saved to the `chapter_edits` table and swapped in over data.js
+  // on every load, so the admin can fix the text on the site itself.
+  function editChapterBtnHtml() {
+    return '<button type="button" class="save-chapter-btn edit-chapter-btn" id="editChapterBtn" data-action="edit-chapter" ' +
+      'title="Sửa chương" hidden>' + EDIT_SVG + '<span class="save-chapter-label">Sửa</span></button>';
+  }
+
+  function syncEditChapterBtn() {
+    var btn = document.getElementById('editChapterBtn');
+    if (btn) btn.hidden = !(authUser && authUser.isAdmin && topicOf(readerEl.getAttribute('data-chapter-id')) === 0 &&
+                            !readerEl.querySelector('.chapter-edit-form'));
+  }
+
+  function applyChapterEdit(row) {
+    var list = TOPICS[0].list;
+    var i = list.findIndex(function (c) { return c.id === row.chapter_id; });
+    if (i === -1) return;
+    var ch = list[i];
+    ch.title = row.title;
+    ch.intro = row.intro;
+    if (row.signature) ch.signature = row.signature; else delete ch.signature;
+    if (row.ps && row.ps.length) ch.ps = row.ps; else delete ch.ps;
+    ch = list[i] = normalizeDeep(ch);
+    ch._search = chapterSearchText(ch);
+    var t = tocEl.querySelector('.toc-item[data-id="' + ch.id + '"] .toc-title');
+    if (t) t.textContent = ch.title;
+  }
+
+  // shortcut: readers see the data.js text for a moment before the edits land; fine while edits are few.
+  function loadChapterEdits() {
+    sb.from('chapter_edits').select('chapter_id, title, intro, signature, ps').then(function (res) {
+      if (!res || res.error || !Array.isArray(res.data) || !res.data.length) return;
+      res.data.forEach(applyChapterEdit);
+      var cid = readerEl.getAttribute('data-chapter-id');
+      if (cid && readerEl.querySelector('.chapter-read') && !readerEl.querySelector('.chapter-edit-form') &&
+          res.data.some(function (r) { return r.chapter_id === cid; })) {
+        renderChapter(cid, { silent: true });
+      }
+    });
+  }
+
+  function onEditChapterStart() {
+    var id = readerEl.getAttribute('data-chapter-id');
+    var ch = TOPICS[0].list.filter(function (c) { return c.id === id; })[0];
+    var art = readerEl.querySelector('.chapter-read');
+    if (!ch || !art || art.querySelector('.chapter-edit-form') || !(authUser && authUser.isAdmin)) return;
+    Array.prototype.forEach.call(art.querySelectorAll(':scope > .entry-card, :scope > .note'), function (el) { el.remove(); });
+    var form = document.createElement('form');
+    form.className = 'entry-card chapter-edit-form';
+    form.innerHTML =
+      '<label class="profile-field">Tiêu đề<input name="title" class="auth-input" maxlength="300" required></label>' +
+      '<label class="profile-field">Nội dung (mỗi dòng là một đoạn)<textarea name="intro" class="auth-input" rows="18" required></textarea></label>' +
+      '<label class="profile-field">Chữ ký<input name="signature" class="auth-input" maxlength="300"></label>' +
+      '<label class="profile-field">Ghi chú (mỗi dòng là một đoạn)<textarea name="ps" class="auth-input" rows="5"></textarea></label>' +
+      '<div class="chapter-edit-actions">' +
+        '<button type="button" class="save-chapter-btn" data-action="edit-chapter-cancel">Huỷ</button>' +
+        '<button type="submit" class="auth-btn">Lưu</button>' +
+      '</div>';
+    var el = form.elements;
+    el.title.value = ch.title;
+    el.intro.value = ch.intro.join('\n\n');
+    el.signature.value = ch.signature || '';
+    el.ps.value = (ch.ps || []).join('\n\n');
+    form.addEventListener('input', function () { form.setAttribute('data-dirty', ''); });
+    art.querySelector('.chapter-hero').after(form);
+    syncEditChapterBtn();
+    el.intro.focus({ preventScroll: true });
+  }
+
+  function editLines(v) {
+    return v.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+  }
+
+  function onEditChapterSave(f) {
+    if (!authUser || !authUser.isAdmin) return;
+    var id = readerEl.getAttribute('data-chapter-id');
+    var el = f.elements;
+    var row = {
+      chapter_id: id,
+      title: el.title.value.trim(),
+      intro: editLines(el.intro.value),
+      signature: el.signature.value.trim() || null,
+      ps: editLines(el.ps.value),
+      updated_at: new Date().toISOString(),
+      updated_by: authUser.id
+    };
+    if (!row.ps.length) row.ps = null;
+    if (!row.title || !row.intro.length) { showToast('Cần có tiêu đề và nội dung.'); return; }
+    var btn = f.querySelector('[type="submit"]');
+    btn.disabled = true;
+    sb.from('chapter_edits').upsert(row).then(function (res) {
+      btn.disabled = false;
+      if (res.error) { showToast('Không lưu được, thử lại nhé.'); return; }
+      applyChapterEdit(row);
+      renderChapter(id, { silent: true, force: true });
+      showToast('Đã lưu thay đổi');
+    });
+  }
+
   // -- chapter bookmark --
 
   function saveChapterBtnHtml() {
@@ -4523,6 +4626,8 @@
       else if (act === 'creact-add') onCommentReactAdd(a);
       else if (act === 'creact-who') onCommentReactWho(a);
       else if (act === 'save-chapter') onSaveChapterToggle(a);
+      else if (act === 'edit-chapter') onEditChapterStart();
+      else if (act === 'edit-chapter-cancel') renderChapter(readerEl.getAttribute('data-chapter-id'), { silent: true });
       else if (act === 'saved-open') onSavedOpen(a);
       else if (act === 'saved-del') onSavedDelete(a);
       else if (act === 'saved-back') renderChapter(_lastReadChapterId || chapters[0].id, { push: true });
@@ -4534,10 +4639,12 @@
       if (f.id === 'commentForm') { ev.preventDefault(); onCommentSubmit(f); }
       else if (f.classList && f.classList.contains('comment-edit-form')) { ev.preventDefault(); onCommentEditSave(f); }
       else if (f.classList && f.classList.contains('comment-reply-form')) { ev.preventDefault(); onCommentReplySubmit(f); }
+      else if (f.classList && f.classList.contains('chapter-edit-form')) { ev.preventDefault(); onEditChapterSave(f); }
     });
 
     function refresh() {
       renderMastheadAuth();
+      syncEditChapterBtn();
       updateAdminTocItem();
       onSavedAuthChange();
       if (authUser) {
@@ -4596,6 +4703,10 @@
 
     recordVisit();
     loadTocViewCounts();
+    loadChapterEdits();
+    window.addEventListener('beforeunload', function (ev) {
+      if (readerEl.querySelector('.chapter-edit-form[data-dirty]')) { ev.preventDefault(); ev.returnValue = ''; }
+    });
 
     // Floating "Lưu trích dẫn" button: follows the text selection.
     var _quoteTimer = null;
@@ -4711,6 +4822,8 @@
     });
     applySearch();
   }
+  // only one topic has content (Sử Việt switched off): no tab pill
+  if (topicTabsEl && TOPICS.filter(function (t) { return t.list.length; }).length < 2) { topicTabsEl.remove(); topicTabsEl = null; }
   if (topicTabsEl) {
     topicTabsEl.innerHTML = TOPICS.map(function (t, i) {
       return '<button type="button" class="topic-tab" role="tab" aria-selected="false" data-topic="' + i + '">' +

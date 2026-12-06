@@ -678,14 +678,29 @@ body {
   font-size: .88rem;
   line-height: 1.55;
   color: var(--sidebar-text);
+  /* two rows: the note across the top, then links (left) and © + visitor pill (right) */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .6rem .75rem;
 }
 
-.sidebar-footer p { margin: 0 0 .5rem; }
-.sidebar-footer p:last-child { margin-bottom: 0; }
-/* the privacy note ("Tên đơn vị … riêng tư"): same colour as the links below */
-.sidebar-footer > p:first-child { color: var(--sidebar-text-dim); }
+.sidebar-footer p { margin: 0; }
+/* the privacy / AI notes, by id: a hidden one may sit first, so not :first-child */
+#privacyNote, #aiNote {
+  grid-column: 1 / -1;
+  color: var(--sidebar-text-dim);
+  font-size: .8rem;
+  line-height: 1.5;
+}
 
 .sidebar-footer .copyright {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  color: var(--sidebar-text-dim);
+  font-size: .82rem;
   font-family: var(--font-ui);
   font-variant-numeric: tabular-nums;
   letter-spacing: .02em;
@@ -1605,21 +1620,16 @@ body {
   .search-input { height: 2.4rem; font-size: .95rem; }
   .toc { padding: .4rem .6rem; }
 
-  /* footer: the full privacy note, then links on the left and © + visitor
-     pill on the right */
+  /* footer: same two rows as desktop, tighter */
   .sidebar-footer {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: .3rem .5rem;
-    padding: .55rem 1.1rem max(.6rem, env(safe-area-inset-bottom));
+    gap: .45rem .5rem;
+    padding: .65rem 1.1rem max(.7rem, env(safe-area-inset-bottom));
     font-size: .8rem;
     line-height: 1.45;
   }
-  .sidebar-footer p { margin: 0; }
-  .sidebar-footer > p:first-child { grid-column: 1 / -1; }
+  #privacyNote, #aiNote { font-size: .76rem; }
   .sidebar-footer-links { font-size: .78rem; gap: .35rem; }
-  .sidebar-footer .copyright { white-space: nowrap; font-size: .78rem; }
+  .sidebar-footer .copyright { font-size: .78rem; }
   .sidebar-footer .visit-count { margin-left: .3rem; padding: .05rem .45rem; font-size: .72rem; }
   .sidebar-footer .visit-count-label { display: none; }
 }
@@ -4066,6 +4076,13 @@ body {
 .save-chapter-btn:disabled { opacity: .6; cursor: default; }
 .save-chapter-btn.is-saved { color: #fff; border-color: transparent; background: linear-gradient(1deg, #434BD7, #1184CF 99%); }
 .save-chapter-btn.is-saved svg { fill: currentColor; }
+.edit-chapter-btn[hidden] { display: none; }
+
+/* admin "Sửa" form (app.js onEditChapterStart) */
+.chapter-edit-form { display: flex; flex-direction: column; gap: 1rem; }
+.chapter-edit-form textarea { resize: vertical; font-family: var(--font-body); font-size: 1.05rem; line-height: 1.6; }
+.chapter-edit-actions { display: flex; justify-content: flex-end; gap: .6rem; }
+.chapter-edit-actions .save-chapter-btn { width: auto; padding: 0 1.1rem; }
 
 @media (max-width: 560px) {
   /* icon only on narrow phones */
