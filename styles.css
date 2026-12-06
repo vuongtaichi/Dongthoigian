@@ -4079,8 +4079,8 @@ body {
 .edit-chapter-btn[hidden] { display: none; }
 
 /* admin "Sửa" form (app.js onEditChapterStart): the text is edited at the
-   same font and size it is read in; the Lưu / Huỷ bar sticks to the bottom */
-.chapter-edit-form { display: flex; flex-direction: column; gap: 1.4rem; font-family: var(--font-ui); padding-bottom: 0; }
+   same font and size it is read in; the Lưu / Huỷ bar floats over the page */
+.chapter-edit-form { display: flex; flex-direction: column; gap: 1.4rem; font-family: var(--font-ui); padding-bottom: 5rem; }
 .ce-head {
   margin: 0; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
   background: linear-gradient(90deg, #1184CF, #434BD7); -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -4105,13 +4105,12 @@ body {
   resize: none; overflow: hidden; min-height: 5rem;
 }
 .ce-bar {
-  position: sticky; bottom: 0; z-index: 5;
+  /* always floating while editing: bottom-right pill on wide screens, full-width strip on phones */
+  position: fixed; right: 1.5rem; bottom: calc(1.5rem + env(safe-area-inset-bottom)); z-index: 60;
   display: flex; align-items: center; gap: .6rem;
-  /* spans the card's side padding (.entry-card) so it reaches both edges */
-  margin: 0 calc(-1 * var(--ce-pad, 2.1rem)); padding: .8rem var(--ce-pad, 2.1rem) calc(.8rem + env(safe-area-inset-bottom));
-  background: var(--card); border-top: 1px solid var(--note-border);
-  box-shadow: 0 -8px 20px -14px rgba(20, 40, 90, .35);
-  border-radius: 0 0 14px 14px;
+  padding: .6rem .7rem .6rem 1.2rem;
+  background: var(--card); border: 1px solid var(--note-border); border-radius: 999px;
+  box-shadow: var(--panel-shadow);
 }
 .ce-status { margin-right: auto; font-size: .85rem; color: var(--ink-faint); }
 .ce-cancel {
@@ -4126,18 +4125,11 @@ body:has(.chapter-edit-form) .chat-widget,
 body:has(.chapter-edit-form) .float-nav,
 body:has(.chapter-edit-form) .to-top { display: none; }
 @media (max-width: 860px) {
-  /* .reader doesn't scroll here (the page does), so sticky can't hold: float the bar instead */
-  .chapter-edit-form { --ce-pad: 1.2rem; padding-bottom: 5.5rem; }
-  .ce-bar {
-    position: fixed; left: .75rem; right: .75rem; bottom: calc(.75rem + env(safe-area-inset-bottom));
-    margin: 0; padding: .65rem .75rem .65rem 1.1rem;
-    border: 1px solid var(--note-border); border-radius: 18px;
-    box-shadow: var(--panel-shadow);
-  }
+  .chapter-edit-form { padding-bottom: 5.5rem; }
+  .ce-bar { left: .75rem; right: .75rem; bottom: calc(.75rem + env(safe-area-inset-bottom)); border-radius: 18px; padding: .65rem .75rem .65rem 1.1rem; }
   .ce-text { font-size: calc(1.18rem * var(--text-scale, 1)); }
   .ce-title { font-size: 1.35rem; }
 }
-@media (max-width: 560px) { .chapter-edit-form { --ce-pad: 1.05rem; } }
 /* page titles of the non-diary pages (Đã lưu, Hộp thư, Người dùng) are interface, not diary text */
 .saved-page .chapter-title, .admin-inbox .chapter-title, .admin-users .chapter-title { font-family: var(--font-ui); }
 
