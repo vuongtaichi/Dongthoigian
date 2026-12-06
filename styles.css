@@ -1313,6 +1313,7 @@ body {
 
 .signature {
   text-align: right;
+  font-family: 'Noto Serif', var(--font-body);   /* same italic as the Ghi chú text */
   font-style: italic;
   color: var(--ink-faint);
   font-size: calc(1.0625rem * var(--text-scale, 1));
@@ -4114,7 +4115,7 @@ body {
 .ce-input:hover { border-color: var(--note-border); }
 .ce-input:focus { outline: none; background: var(--card); border-color: #1184CF; box-shadow: 0 0 0 3px rgba(17, 132, 207, .18); }
 .ce-title { font-family: var(--font-body); font-size: 1.5rem; font-weight: 600; line-height: 1.3; }
-.ce-sig { font-family: var(--font-body); font-size: calc(1.0625rem * var(--text-scale, 1)); font-style: italic; }
+.ce-sig { font-family: 'Noto Serif', var(--font-body); font-size: calc(1.0625rem * var(--text-scale, 1)); font-style: italic; }
 .ce-text {
   font-family: var(--font-body); font-size: calc(1.125rem * var(--text-scale, 1)); line-height: 1.7;
   resize: none; overflow: hidden; min-height: 5rem;
