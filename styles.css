@@ -4139,14 +4139,14 @@ body {
   background: var(--card); border: 1px solid var(--note-border); border-radius: 999px;
   box-shadow: var(--panel-shadow);
 }
-.ce-status { margin-right: auto; font-size: .85rem; color: var(--ink-faint); }
+.ce-status { margin-right: auto; font-size: .9rem; color: var(--ink-faint); }   /* bar text: all .9rem */
 .ce-cancel {
   height: 2.5rem; padding: 0 1.1rem; border-radius: 999px; cursor: pointer;
   background: transparent; border: 1px solid var(--note-border); color: var(--ink-soft);
   font: 600 .9rem var(--font-ui);
 }
 .ce-cancel:hover { color: #1184CF; border-color: #9fb6f0; }
-.ce-save { height: 2.5rem; padding: 0 1.6rem; font-weight: 600; }
+.ce-save { height: 2.5rem; padding: 0 1.6rem; font-size: .9rem; font-weight: 600; }
 /* floating buttons would cover the bar while editing */
 body:has(.chapter-edit-form) .chat-widget,
 body:has(.chapter-edit-form) .float-nav,
