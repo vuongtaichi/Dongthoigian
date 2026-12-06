@@ -25,6 +25,7 @@
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
+  font-weight: 350;   /* same as styles.css */
   margin: 0;
   background: var(--paper);
   color: var(--ink);

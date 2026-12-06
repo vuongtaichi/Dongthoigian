@@ -158,7 +158,11 @@ html, body {
   overflow-x: hidden;
 }
 
+/* form controls don't inherit weight by default */
+button, input, textarea, select { font-weight: inherit; }
+
 body {
+  font-weight: 350;   /* Literata a touch lighter than 400 (user's pick, weight-compare.jpg) */
   font-family: var(--font-body);
 }
 
@@ -410,7 +414,7 @@ body {
 }
 .profile-field .auth-input {
   font-size: 1rem;
-  font-weight: 400;
+  font-weight: 350;
   letter-spacing: 0;
   border-radius: 12px;
   padding: .65rem .85rem;
@@ -1255,7 +1259,7 @@ body {
 .figure-card .ft-s2 { fill: #1184CF; }
 .figure-card .ft-s3 { fill: #434BD7; }
 .figure-card .ft-frame { fill: none; }
-.figure-card svg text { fill: var(--ink); font: 400 15px var(--font-body); text-anchor: middle; }   /* same face as the body text */
+.figure-card svg text { fill: var(--ink); font: 350 15px var(--font-body); text-anchor: middle; }   /* same face as the body text */
 .figure-card svg text.ft-name { font-weight: 700; }
 .figure-card svg text.ft-small { fill: var(--ink-soft); font-size: 13px; }
 .figure-card svg text.ft-strong { fill: var(--accent); font-weight: 700; }
@@ -1869,7 +1873,7 @@ body {
   display: inline-flex;
   font-family: var(--font-ui);
   font-size: 1rem;
-  font-weight: 400;
+  font-weight: 350;
   justify-content: center;
   line-height: 1.5;
   padding: 6px 20px;
@@ -4103,7 +4107,7 @@ body {
 }
 .ce-field { display: flex; flex-direction: column; gap: .45rem; }
 .ce-label { font-size: .8rem; font-weight: 600; letter-spacing: .03em; color: var(--ink-faint); }
-.ce-count { font-weight: 400; }
+.ce-count { font-weight: 350; }
 .ce-hint { font-size: .8rem; color: var(--ink-faint); }
 .ce-input {
   width: 100%; box-sizing: border-box; margin: 0;
@@ -4721,7 +4725,7 @@ body:has(#profileModal:not([hidden])) .chat-widget { visibility: hidden; }
 .block-heading { font-weight: 700; color: var(--accent); margin-bottom: .8rem; }
 .tl-time { font-weight: 700; color: var(--accent); }
 .tl-text { line-height: 1.8; }
-.fact dt { font-weight: 400; color: var(--accent); }
+.fact dt { font-weight: 350; color: var(--accent); }
 .fact dd { font-weight: 700; }
 .figure-card figcaption, .dg-caption, .source-line { color: var(--ink-soft); }
 .dg-caption { margin: 1rem 0 0; text-align: center; }
@@ -4837,7 +4841,7 @@ body:has(#profileModal:not([hidden])) .chat-widget { visibility: hidden; }
   background: linear-gradient(135deg, #1184CF, #434BD7); color: #fff;
   font: 700 var(--body-fs)/1.4 var(--font-body); letter-spacing: .01em;
 }
-.comic-text { padding: .9rem 1.1rem 1.1rem; font: 400 var(--body-fs)/1.7 var(--font-body); color: var(--ink); }
+.comic-text { padding: .9rem 1.1rem 1.1rem; font: 350 var(--body-fs)/1.7 var(--font-body); color: var(--ink); }
 @media (max-width: 560px) {
   .comic-item { padding-left: 2.6rem; }
   .comic-item::before { width: 1rem; }
