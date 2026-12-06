@@ -1341,9 +1341,12 @@ body {
   background: linear-gradient(180deg, #1184CF, #434BD7);
 }
 
-.note-label {
+/* .note .note-label, not .note-label: `.note p` below would otherwise win and
+   make the label 17px italic (a faux bold italic, since only italic 400 loads) */
+.note .note-label {
   margin: 0 0 .6rem;
   font-family: var(--font-ui);
+  font-style: normal;
   font-size: .85rem;
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -1361,7 +1364,8 @@ body {
   margin: 0 0 .85em;
   font-size: calc(1.0625rem * var(--text-scale, 1));
   line-height: 1.7;
-  font-style: italic;
+  /* upright: Literata's italic is a calligraphic cut that reads oddly next
+     to the body text; the box, stripe and label already set the note apart */
   color: var(--ink);
   text-align: justify;
   text-justify: inter-word;
