@@ -12,7 +12,7 @@
   --soft: #e8edf9;
   --shadow: 0 0 20px rgba(41, 81, 163, .10);
   --grad: linear-gradient(1deg, #434BD7, #1184CF 99%);
-  --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-ui: 'Literata', 'Times New Roman', serif;   /* same as styles.css; loaded in the page <head> */
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {

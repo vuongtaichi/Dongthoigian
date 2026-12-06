@@ -57,12 +57,14 @@
 
   --shadow: 0 8px 28px rgba(15, 27, 51, 0.10);
 
-  /* One font for the whole site (2026-12-06, user's choice): the diary text
-     uses the interface stack too. --font-body is kept as its own token so the
+  /* One font for the whole site (2026-12-06, user's choice): Literata, a
+     Google Font with Vietnamese glyphs (loaded in index.html); Times New
+     Roman is the fallback while it loads and in the Artifact, which can't
+     load web fonts. The diary text uses the same stack. --font-body is kept as its own token so the
      diary can get a different font again by changing this one line (it was
      'Times New Roman', Georgia, serif — Times before Georgia, whose Windows
      build mispositions Vietnamese tone marks). */
-  --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-ui: 'Literata', 'Times New Roman', serif;
   --font-body: var(--font-ui);
 }
 
@@ -679,7 +681,8 @@ body {
   color: var(--sidebar-text);
   /* two rows: the note across the top, then links (left) and © + visitor pill (right) */
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: auto auto;
+  justify-content: space-between;
   align-items: center;
   gap: .6rem .75rem;
 }
@@ -732,7 +735,7 @@ body {
 .sidebar-footer .visit-count svg { flex: 0 0 auto; width: 1em; height: 1em; }
 /* the eye says "views": the words would push the links onto two lines */
 .sidebar-footer .visit-count-label { display: none; }
-.sidebar-footer-links { white-space: nowrap; }
+.sidebar-footer-links { white-space: nowrap; flex-wrap: nowrap; }
 
 .drawer-toggle {
   display: none;
