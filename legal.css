@@ -33,6 +33,7 @@ body {
   font-size: 1.05rem;
   line-height: 1.75;
 }
+em, i { font-family: 'Noto Serif', var(--font-ui); }   /* italic: Noto Serif, as in styles.css */
 a { color: var(--accent); }
 
 /* ---- hero ---- */

@@ -158,6 +158,13 @@ html, body {
   overflow-x: hidden;
 }
 
+/* Every italic text uses Noto Serif's italic (user's pick): Literata's italic
+   is a calligraphic cut and is not loaded. A new italic element goes here. */
+.comment-body::placeholder, .note dl, .chat-msg-recalled, .saved-quote-text,
+.dg-link span, .figure-card figcaption, .dg-caption, em, i {
+  font-family: 'Noto Serif', var(--font-body);
+}
+
 /* form controls don't inherit weight by default */
 button, input, textarea, select { font-weight: inherit; }
 
@@ -4319,7 +4326,6 @@ body:has(.chapter-edit-form) .to-top { display: none; }
 }
 .saved-quote-text {
   margin: 0 0 .7rem;
-  font-family: var(--font-body);
   font-style: italic;
   font-size: calc(1.0625rem * var(--text-scale, 1));
   line-height: 1.65;
