@@ -4700,6 +4700,8 @@ body:has(#profileModal:not([hidden])) .chat-widget { visibility: hidden; }
   background: #eef1ea;
 }
 .gloss-content p + .gloss-img { margin-top: .8rem; }
+/* photo cut-outs (Gemini renders, transparent WebP): the object only, no frame */
+.gloss-img[src$=".webp"] { border: none; border-radius: 0; background: none; }
 /* numbered list: number badge on the left, thin dividers between items */
 .gloss-list {
   margin: 0;

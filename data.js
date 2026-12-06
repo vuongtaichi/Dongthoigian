@@ -1060,13 +1060,13 @@ const glossary = [
   {
     terms: ["bình tông"],
     title: "Bình tông",
-    image: "assets/gloss/binh-tong.svg",
+    image: "assets/gloss/binh-tong.webp",
     alt: "Bình tông đựng nước và nắp nhôm"
   },
   {
     terms: ["áo dã ngoại"],
     title: "Áo dã ngoại",
-    image: "assets/gloss/ao-da-ngoai.svg",
+    image: "assets/gloss/ao-da-ngoai.webp",
     alt: "Áo dã ngoại rằn ri K07 trải phẳng"
   },
   {
@@ -1074,7 +1074,7 @@ const glossary = [
     chapters: ["ch-9"],
     where: ["body", "note"],
     title: "Áo bông",
-    image: "assets/gloss/ao-bong.svg",
+    image: "assets/gloss/ao-bong.webp",
     alt: "Áo bông màu xanh, có đai vải"
   },
   {
@@ -1082,11 +1082,13 @@ const glossary = [
     chapters: ["ch-9"],
     where: ["note"],
     title: "Chăn bông",
-    image: "assets/gloss/chan-bong.svg",
-    alt: "Chăn bông rằn ri gấp vuông cùng màn trên giường"
+    image: "assets/gloss/chan-bong.webp",
+    alt: "Chăn bông rằn ri gấp vuông, màn cuộn kẹp ở giữa"
   },
   {
     terms: ["xẻng/cuốc", "cuốc xẻng", "xẻng cuốc", "xẻng", "cuốc"],
+    // training only (user): tăng gia, hành trú quân, dã ngoại… use other tools, and "cuốc bộ" means walking
+    chapters: ["ch-10"],
     title: "Xẻng và cuốc",
     image: "assets/gloss/xeng-cuoc.svg",
     alt: "Xẻng và cuốc dùng trong huấn luyện"
@@ -1094,7 +1096,7 @@ const glossary = [
   {
     terms: ["bao xe"],
     title: "Bao xe",
-    image: "assets/gloss/bao-xe.svg",
+    image: "assets/gloss/bao-xe.webp",
     alt: "Bao xe: túi đựng hộp tiếp đạn đeo trước ngực"
   },
   {
