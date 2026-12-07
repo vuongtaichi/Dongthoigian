@@ -224,10 +224,11 @@
   function fitGlossImg(pop, room) {
     var img = pop.querySelector('.gloss-img');
     if (!img) return;
-    img.style.maxHeight = '';
+    img.style.width = img.style.maxHeight = '';
     var body = pop.querySelector('.gloss-body');
     var over = pop.offsetHeight - body.clientHeight + body.scrollHeight - room;
-    if (over > 0) img.style.maxHeight = Math.max(140, img.offsetHeight - over) + 'px';
+    // width auto + max-height: the browser keeps the picture's own shape (centred by margin auto in styles.css)
+    if (over > 0) { img.style.maxHeight = Math.max(140, img.offsetHeight - over) + 'px'; img.style.width = 'auto'; }
   }
   function positionGloss(ev) {
     var pop = document.getElementById('glossPop');
