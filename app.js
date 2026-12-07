@@ -3392,7 +3392,13 @@
     el.signature.value = ch.signature || '';
     el.ps.value = (ch.ps || []).join('\n\n');
     // textareas grow with their text (no inner scrollbar); paragraph counts follow
-    function fit(t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; }
+    // height:auto shrinks the page for a moment, which made the reader jump while typing: put the scroll back
+    function fit(t) {
+      var se = document.scrollingElement, ry = readerEl.scrollTop, dy = se.scrollTop;
+      t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px';
+      readerEl.scrollTo({ top: ry, behavior: 'instant' });
+      se.scrollTo({ top: dy, behavior: 'instant' });
+    }
     function counts() {
       Array.prototype.forEach.call(form.querySelectorAll('.ce-count'), function (c) {
         var n = editLines(el[c.getAttribute('data-for')].value).length;
