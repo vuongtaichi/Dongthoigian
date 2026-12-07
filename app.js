@@ -85,7 +85,7 @@
           '<span class="fs-a fs-a-lg">A</span><span class="fs-sign">+</span></button>' +
       '</div>';
   }
-  readerEl.addEventListener('click', function (ev) {
+  document.addEventListener('click', function (ev) {   // document: the buttons may be in the floating chapter bar
     var b = ev.target.closest && ev.target.closest('[data-fs]');
     if (b && !b.disabled) stepTextScale(parseInt(b.getAttribute('data-fs'), 10));
   });
@@ -483,12 +483,25 @@
     bar.className = 'chapter-bar';
     // Tap / click the bar → a small card under it with the full title (the
     // bar itself cuts long titles off with "…").
-    bar.innerHTML = '<button type="button" class="chapter-bar-inner" data-action="chapter-bar-pop" ' +
+    bar.innerHTML = '<div class="chapter-bar-row"><button type="button" class="chapter-bar-inner" data-action="chapter-bar-pop" ' +
         'aria-expanded="false" aria-controls="chapterBarPop" title="Xem tên chương đầy đủ">' +
         '<span class="chapter-bar-kicker"></span><span class="chapter-bar-title"></span></button>' +
+        '<div class="chapter-bar-tools"></div></div>' +
       '<div class="chapter-bar-pop" id="chapterBarPop" role="dialog" aria-label="Tên chương" hidden>' +
         '<p class="chapter-bar-pop-kicker"></p><p class="chapter-bar-pop-title"></p></div>';
     (document.querySelector('.app') || document.body).appendChild(bar);
+    // the chapter's own buttons ride in the bar while it shows (user: keep them floating with the title)
+    bar.addEventListener('click', function (ev) {
+      var a = ev.target.closest && ev.target.closest('.chapter-bar-tools [data-action]');
+      if (!a) return;
+      var act = a.getAttribute('data-action');
+      if (act === 'save-chapter') onSaveChapterToggle(a);
+      else if (act === 'edit-chapter') {
+        onEditChapterStart();
+        var form = readerEl.querySelector('.chapter-edit-form');
+        if (form) form.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+    });
     return bar;
   }
 
@@ -543,6 +556,7 @@
     toggleChapterBarPop(false);
     bar.classList.remove('show');
     document.body.classList.remove('chapter-bar-on');
+    bar.querySelector('.chapter-bar-tools').textContent = '';   // the previous chapter's buttons
     bar.hidden = idx < 0;
     if (idx < 0) return;
     bar.querySelector('.chapter-bar-kicker').textContent = kickerOf(chapters[idx]);
@@ -555,6 +569,16 @@
     var title = readerEl.querySelector('.chapter-title');
     var show = !!title && title.getBoundingClientRect().bottom < bar.offsetHeight;
     bar.classList.toggle('show', show);
+    // move (not copy: the buttons are found by id) the chapter's buttons into the bar and back
+    var slot = bar.querySelector('.chapter-bar-tools');
+    var lead = readerEl.querySelector('.chapter-hero .chapter-lead');
+    var tools = slot.querySelector('.chapter-tools') || (lead && lead.querySelector('.chapter-tools'));
+    if (tools && lead) {
+      if (show && tools.parentNode !== slot) {
+        lead.style.minHeight = lead.offsetHeight + 'px';   // keep the hero's height: no jump
+        slot.appendChild(tools);
+      } else if (!show && tools.parentNode === slot) lead.appendChild(tools);
+    }
     if (!show) toggleChapterBarPop(false);
     else markChapterBarTruncated(bar);
     // lets CSS shrink the mobile "Mục lục" pill to just its icon meanwhile
