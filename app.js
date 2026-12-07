@@ -399,6 +399,44 @@
     btn.tabIndex = show ? 0 : -1;
   }
 
+  // Edit / save / cancel keep the reader's place: remember which box (text or
+  // notes) is at the top of the screen and how far into it, then put the same
+  // point of the matching box back there. Read view: the text card and the note
+  // boxes; edit view: the two textareas.
+  var ANCHOR_Y = 80;   // just under the floating title bar
+  function chapterBoxes() {
+    var art = readerEl.querySelector('.chapter-read');
+    if (!art) return null;
+    var f = art.querySelector('.chapter-edit-form');
+    if (f) return { hero: art.querySelector('.chapter-hero'), intro: [f.elements.intro], ps: [f.elements.ps] };
+    return { hero: art.querySelector('.chapter-hero'),
+      intro: [art.querySelector(':scope > .entry-card')].filter(Boolean),
+      ps: Array.prototype.slice.call(art.querySelectorAll(':scope > .note')) };
+  }
+  function boxRect(els) {
+    if (!els.length) return null;
+    var a = els[0].getBoundingClientRect(), z = els[els.length - 1].getBoundingClientRect();
+    return { top: a.top, height: z.bottom - a.top };
+  }
+  function readAnchor() {
+    var bx = chapterBoxes();
+    if (!bx || !bx.hero || bx.hero.getBoundingClientRect().bottom >= ANCHOR_Y) return null;   // header still showing: nothing to keep
+    var keys = ['intro', 'ps'], last = null;
+    for (var i = 0; i < keys.length; i++) {
+      var r = boxRect(bx[keys[i]]);
+      if (!r) continue;
+      if (r.top + r.height > ANCHOR_Y) return { name: keys[i], f: Math.max(0, (ANCHOR_Y - r.top) / r.height) };
+      last = keys[i];
+    }
+    return last && { name: last, f: 1, y: Math.round(window.innerHeight * 0.6) };   // below the text (comments): end of it in view
+  }
+  function goToAnchor(a) {
+    var bx = chapterBoxes(), r = a && bx && boxRect(bx[a.name]);
+    if (!r) return;
+    var scroller = readerEl.scrollHeight > readerEl.clientHeight + 1 ? readerEl : document.scrollingElement;
+    scroller.scrollBy({ top: r.top + a.f * r.height - (a.y || ANCHOR_Y), behavior: 'instant' });
+  }
+
   // Jumps to the top of whichever container is actually scrolling (same
   // detection as updateProgress). Forces an instant jump rather than an
   // animated one: #reader has scroll-behavior:smooth in CSS, and setting
@@ -498,8 +536,6 @@
       if (act === 'save-chapter') onSaveChapterToggle(a);
       else if (act === 'edit-chapter') {
         onEditChapterStart();
-        var form = readerEl.querySelector('.chapter-edit-form');
-        if (form) form.scrollIntoView({ block: 'start', behavior: 'instant' });
       }
     });
     return bar;
@@ -844,6 +880,7 @@
 
     // Header box (number, title, tools), then each entry in its own white
     // card and each note in its own box below it.
+    var keep = opts && opts.keepScroll && readAnchor();   // save / cancel: stay where the reader is
     var html = '<article class="chapter chapter-read">';
     html += '<header class="chapter-hero">';
     html += '<p class="chapter-kicker">' + escapeHtml(kickerOf(ch)) + '</p>';
@@ -924,6 +961,7 @@
     updateFloatNav(idx);
     setChapterBar(idx);
     scrollReaderToTop();
+    if (keep) goToAnchor(keep);
     updateProgress();
 
     var prevBtn = document.getElementById('prevBtn');
@@ -3391,6 +3429,7 @@
     var ch = TOPICS[0].list.filter(function (c) { return c.id === id; })[0];
     var art = readerEl.querySelector('.chapter-read');
     if (!ch || !art || art.querySelector('.chapter-edit-form') || !(authUser && authUser.isAdmin)) return;
+    var keep = readAnchor();
     Array.prototype.forEach.call(art.querySelectorAll(':scope > .entry-card, :scope > .note'), function (el) { el.remove(); });
     var form = document.createElement('form');
     form.className = 'entry-card chapter-edit-form';
@@ -3440,6 +3479,7 @@
     });
     art.querySelector('.chapter-hero').after(form);
     Array.prototype.forEach.call(form.querySelectorAll('textarea'), fit);
+    goToAnchor(keep);
     counts();
     syncEditChapterBtn();
     el.intro.focus({ preventScroll: true });
@@ -3470,7 +3510,7 @@
       btn.disabled = false;
       if (res.error) { showToast('Không lưu được, thử lại nhé.'); return; }
       applyChapterEdit(row);
-      renderChapter(id, { silent: true, force: true });
+      renderChapter(id, { silent: true, force: true, keepScroll: true });
       showToast('Đã lưu thay đổi');
     });
   }
@@ -4690,7 +4730,7 @@
       else if (act === 'creact-who') onCommentReactWho(a);
       else if (act === 'save-chapter') onSaveChapterToggle(a);
       else if (act === 'edit-chapter') onEditChapterStart();
-      else if (act === 'edit-chapter-cancel') renderChapter(readerEl.getAttribute('data-chapter-id'), { silent: true });
+      else if (act === 'edit-chapter-cancel') renderChapter(readerEl.getAttribute('data-chapter-id'), { silent: true, keepScroll: true });
       else if (act === 'saved-open') onSavedOpen(a);
       else if (act === 'saved-del') onSavedDelete(a);
       else if (act === 'saved-back') renderChapter(_lastReadChapterId || chapters[0].id, { push: true });
