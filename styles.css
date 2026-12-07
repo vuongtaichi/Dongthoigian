@@ -4181,12 +4181,13 @@ html { --ts: calc(var(--text-scale, 1) * var(--phone-boost, 1)); }
 .ce-bar {
   /* always floating while editing: bottom-right pill on wide screens, full-width strip on phones */
   position: fixed; right: 1.5rem; bottom: calc(1.5rem + env(safe-area-inset-bottom)); z-index: 60;
-  display: flex; align-items: center; gap: .6rem;
-  padding: .6rem .7rem .6rem 1.2rem;
+  display: flex; align-items: center; justify-content: flex-end; gap: .6rem;
+  padding: .6rem;   /* even on all sides: the status text brings its own left room */
   background: var(--card); border: 1px solid var(--note-border); border-radius: 999px;
   box-shadow: var(--panel-shadow);
 }
-.ce-status { margin-right: auto; font-size: .9rem; color: var(--ink-faint); }   /* bar text: all .9rem */
+.ce-status { margin-right: auto; padding-left: .6rem; font-size: .9rem; color: var(--ink-faint); }   /* bar text: all .9rem */
+.ce-status:empty { display: none; }   /* an empty item still takes a gap */
 .ce-cancel {
   height: 2.5rem; padding: 0 1.1rem; border-radius: 999px; cursor: pointer;
   background: transparent; border: 1px solid var(--note-border); color: var(--ink-soft);
@@ -4200,7 +4201,7 @@ body:has(.chapter-edit-form) .float-nav,
 body:has(.chapter-edit-form) .to-top { display: none; }
 @media (max-width: 860px) {
   .chapter-edit-form { padding-bottom: 5.5rem; }
-  .ce-bar { left: .75rem; right: .75rem; bottom: calc(.75rem + env(safe-area-inset-bottom)); border-radius: 18px; padding: .65rem .75rem .65rem 1.1rem; }
+  .ce-bar { left: .75rem; right: .75rem; bottom: calc(.75rem + env(safe-area-inset-bottom)); border-radius: 18px; padding: .65rem; }
   .ce-text { font-size: calc(1.0625rem * var(--ts)); }
   .ce-title { font-size: 1.3rem; }
 }
