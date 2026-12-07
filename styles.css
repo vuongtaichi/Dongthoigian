@@ -4047,10 +4047,22 @@ html { --ts: calc(var(--text-scale, 1) * var(--phone-boost, 1)); }
   .chapter-bar-tools .save-chapter-label { display: none; }
   .chapter-bar-tools .fs-value { display: none; }
   .chapter-bar-tools .chapter-tools { gap: .35rem; }
-  /* with the buttons in: "CHƯƠNG NN" on top, the title (cut with …) on a line under it (user) */
-  .chapter-bar-row:has(.chapter-tools) .chapter-bar-inner { flex-direction: column; align-items: flex-start; justify-content: center; gap: .1rem; }
-  .chapter-bar-row:has(.chapter-tools) .chapter-bar-kicker { font-size: .72rem; line-height: 1.2; }
-  .chapter-bar-row:has(.chapter-tools) .chapter-bar-title { max-width: 100%; font-size: .98rem; line-height: 1.3; }
+  /* with the buttons in (user): row 1 = "CHƯƠNG NN" (usual size) + buttons,
+     row 2 = the title, cut with "…". The button box steps aside (display:
+     contents) so its two spans can sit in the grid; clicks still reach it. */
+  .chapter-bar-row:has(.chapter-tools) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "kick tools" "title title";
+    align-items: center;
+    column-gap: .5rem;
+    row-gap: .2rem;
+    padding: 1rem 4.5rem .7rem 1.25rem;   /* row 1 lines up with the "Mục lục" icon */
+  }
+  .chapter-bar-row:has(.chapter-tools) .chapter-bar-inner { display: contents; }
+  .chapter-bar-row:has(.chapter-tools) .chapter-bar-kicker { grid-area: kick; }
+  .chapter-bar-row:has(.chapter-tools) .chapter-bar-tools { grid-area: tools; }
+  .chapter-bar-row:has(.chapter-tools) .chapter-bar-title { grid-area: title; max-width: 100%; cursor: pointer; }
 
   /* While the title bar is up, the "Mục lục" pill drops its text and
      becomes a round icon button (same height, so it stays centred). */
