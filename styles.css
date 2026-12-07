@@ -4743,6 +4743,7 @@ body:has(#profileModal:not([hidden])) .chat-widget { visibility: hidden; }
   display: block;
   width: 100%;
   height: auto;
+  object-fit: contain;   /* fitGlossImg() may cap the height: keep the shape */
   border-radius: 12px;
   border: 1px solid var(--note-border);
   background: #eef1ea;

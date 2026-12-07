@@ -220,15 +220,30 @@
   // scrollable height; kept inside the viewport horizontally. Closes once
   // the word scrolls out of view or is no longer on the page.
   var GLOSS_SHEET_MQ = window.matchMedia('(max-width: 560px)');   // phones: bottom sheet (styles.css)
+  // Shrinks the picture (never below 140px) until the popup is at most `room` tall.
+  function fitGlossImg(pop, room) {
+    var img = pop.querySelector('.gloss-img');
+    if (!img) return;
+    img.style.maxHeight = '';
+    var body = pop.querySelector('.gloss-body');
+    var over = pop.offsetHeight - body.clientHeight + body.scrollHeight - room;
+    if (over > 0) img.style.maxHeight = Math.max(140, img.offsetHeight - over) + 'px';
+  }
   function positionGloss(ev) {
     var pop = document.getElementById('glossPop');
     if (!pop || pop.hidden || !_glossAnchor) return;
     if (ev && ev.type === 'scroll' && ev.target.nodeType === 1 && pop.contains(ev.target)) return;   // its own scrolling
     if (!_glossAnchor.isConnected) { closeGloss(false); return; }
-    if (GLOSS_SHEET_MQ.matches) { pop.style.top = pop.style.left = pop.style.maxHeight = ''; return; }
-    var r = _glossAnchor.getBoundingClientRect();
     var vw = document.documentElement.clientWidth, vh = window.innerHeight, gap = 10, edge = 12;
+    if (GLOSS_SHEET_MQ.matches) {
+      pop.style.top = pop.style.left = pop.style.maxHeight = '';
+      fitGlossImg(pop, vh * 0.78);   // the sheet's max height (styles.css)
+      return;
+    }
+    var r = _glossAnchor.getBoundingClientRect();
     if (r.bottom < 0 || r.top > vh) { closeGloss(false); return; }
+    // the picture shrinks so the whole popup fits on the roomier side, no scrolling
+    fitGlossImg(pop, Math.min(vh * 0.7, 560, Math.max(vh - r.bottom, r.top) - gap - edge));   // min(70vh, 560px) as in styles.css
     // natural height = header + whole body, capped by the CSS max-height
     var body = pop.querySelector('.gloss-body');
     var natural = pop.offsetHeight - body.clientHeight + body.scrollHeight;
