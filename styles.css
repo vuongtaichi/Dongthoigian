@@ -4799,6 +4799,8 @@ body:has(#profileModal:not([hidden])) .chat-widget { visibility: hidden; }
     padding-bottom: env(safe-area-inset-bottom);
     animation: gloss-sheet-in .2s ease-out;
   }
+  /* the sheet covers the text: keep the picture modest (its own shape, centred) */
+  .gloss-img { width: auto; max-height: min(38vh, 280px); }
   .gloss-head { padding-top: 1.35rem; position: relative; }
   .gloss-head::before {   /* grab handle */
     content: '';
