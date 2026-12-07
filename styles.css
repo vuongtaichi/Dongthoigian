@@ -4047,8 +4047,10 @@ html { --ts: calc(var(--text-scale, 1) * var(--phone-boost, 1)); }
   .chapter-bar-tools .save-chapter-label { display: none; }
   .chapter-bar-tools .fs-value { display: none; }
   .chapter-bar-tools .chapter-tools { gap: .35rem; }
-  /* with the buttons in, "CHƯƠNG NN" makes way for the title (tap the bar for the full one) */
-  .chapter-bar-row:has(.chapter-tools) .chapter-bar-kicker { display: none; }
+  /* with the buttons in: "CHƯƠNG NN" on top, the title (cut with …) on a line under it (user) */
+  .chapter-bar-row:has(.chapter-tools) .chapter-bar-inner { flex-direction: column; align-items: flex-start; justify-content: center; gap: .1rem; }
+  .chapter-bar-row:has(.chapter-tools) .chapter-bar-kicker { font-size: .72rem; line-height: 1.2; }
+  .chapter-bar-row:has(.chapter-tools) .chapter-bar-title { max-width: 100%; font-size: .98rem; line-height: 1.3; }
 
   /* While the title bar is up, the "Mục lục" pill drops its text and
      becomes a round icon button (same height, so it stays centred). */
