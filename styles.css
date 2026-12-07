@@ -4736,8 +4736,8 @@ body:has(#profileModal:not([hidden])) .chat-widget { visibility: hidden; }
   font-weight: 700;
   color: var(--accent);
 }
-.gloss-title { margin: .2rem 0 0; font-size: 1.15rem; font-weight: 600; line-height: 1.3; }
-.gloss-content p { margin: 0 0 .6rem; font-size: 1rem; line-height: 1.6; }
+.gloss-title { margin: .2rem 0 0; font-size: calc(var(--body-fs) * 1.1); font-weight: 600; line-height: 1.3; }
+.gloss-content p { margin: 0 0 .6rem; font-size: var(--body-fs); line-height: 1.6; }   /* same size as the chapter text, follows A−/A+ */
 .gloss-content p:last-child { margin-bottom: 0; }
 .gloss-img {
   display: block;
@@ -4766,7 +4766,7 @@ body:has(#profileModal:not([hidden])) .chat-widget { visibility: hidden; }
   column-gap: .75rem;
   padding: .75rem 0;
   border-top: 1px solid var(--note-border);
-  font-size: .98rem;
+  font-size: var(--body-fs);
   line-height: 1.6;
 }
 .gloss-list li:first-child { border-top: none; padding-top: .1rem; }
@@ -4824,7 +4824,7 @@ body:has(#profileModal:not([hidden])) .chat-widget { visibility: hidden; }
    block headings, captions, sources and diagrams all use it, so nothing in
    the reading column is smaller than the body text. */
 :root { --body-fs: calc(1.125rem * var(--ts)); }
-@media (max-width: 560px) { :root { --body-fs: calc(1.0625rem * var(--ts)); } }
+@media (max-width: 860px) { :root { --body-fs: calc(1.0625rem * var(--ts)); } }   /* same breakpoint as .entry-body p */
 .block-heading, .tl-time, .tl-text, .fact dt, .fact dd, .figure-card figcaption, .dg-caption, .source-line,
 .dg-card b, .dg-card span, .dg-result b, .dg-result span, .dg-legend b, .dg-legend span,
 .dg-bar-head b, .dg-bar-head span, .dg-val, .dg-num, .dg-link span {
