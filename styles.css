@@ -3955,6 +3955,13 @@ html { --ts: calc(var(--text-scale, 1) * var(--phone-boost, 1)); }
 .chapter-bar-tools .save-chapter-btn { height: 2.25rem; box-shadow: none; }
 .chapter-bar-tools .fs-control { box-shadow: none; padding: .1rem; }
 .chapter-bar-tools .fs-btn { height: 1.9rem; }
+/* narrower screens: buttons icon-only and the % between A− and A+ hidden, so the title keeps its room */
+@media (max-width: 1200px) {
+  .chapter-bar-tools .save-chapter-btn { width: 2.25rem; padding: 0; justify-content: center; }
+  .chapter-bar-tools .save-chapter-label { display: none; }
+  .chapter-bar-tools .fs-value { display: none; }
+  .chapter-bar-tools .chapter-tools { gap: .35rem; }
+}
 .chapter-bar-inner:hover .chapter-bar-title { color: var(--accent); }
 .chapter-bar-inner:focus-visible { outline: 2px solid #8ab4ff; outline-offset: -2px; }
 /* large screens: the bar is only clickable when the title is cut off */
@@ -4042,11 +4049,6 @@ html { --ts: calc(var(--text-scale, 1) * var(--phone-boost, 1)); }
   .chapter-bar-title { font-size: 1.05rem; }
   .chapter-bar-row { max-width: none; padding-right: 4.5rem; gap: .5rem; }   /* room for the "Mục lục" icon */
   .chapter-bar-row .chapter-bar-inner { padding-right: 0; }
-  /* narrow: buttons icon-only, and the % between A− and A+ hidden */
-  .chapter-bar-tools .save-chapter-btn { width: 2.25rem; padding: 0; justify-content: center; }
-  .chapter-bar-tools .save-chapter-label { display: none; }
-  .chapter-bar-tools .fs-value { display: none; }
-  .chapter-bar-tools .chapter-tools { gap: .35rem; }
   /* with the buttons in (user): row 1 = "CHƯƠNG NN" (usual size) + buttons,
      row 2 = the title, cut with "…". The button box steps aside (display:
      contents) so its two spans can sit in the grid; clicks still reach it. */
