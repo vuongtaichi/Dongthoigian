@@ -1094,6 +1094,18 @@ const glossary = [
     alt: "Hai cặp tiết đỏ giống nhau có hình súng và dao găm; cặp bên trái có thêm ngôi sao"
   },
   {
+    terms: ["bia số 4", "bia 4"],
+    title: "Bia số 4",
+    image: "assets/gloss/bia-4.webp",
+    alt: "Bia số 4: hình nửa người phía trên, có vòng điểm từ 5 đến 10"
+  },
+  {
+    terms: ["bia số 7", "bia 7"],
+    title: "Bia số 7",
+    image: "assets/gloss/bia-7.webp",
+    alt: "Bia số 7: hình người đến thắt lưng, có vòng điểm từ 1 đến 10"
+  },
+  {
     terms: ["áo bông"],
     chapters: ["ch-9"],
     where: ["body", "note"],
