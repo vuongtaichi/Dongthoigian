@@ -1070,6 +1070,13 @@ const glossary = [
     alt: "Áo dã ngoại rằn ri K07 trải phẳng"
   },
   {
+    terms: ["bộ quần áo K03"],
+    chapters: ["ch-15"],
+    title: "Bộ quần áo K03",
+    image: "assets/gloss/quan-ao-k03.webp",
+    alt: "Bộ quần áo K03 màu xanh lá: áo dài tay và quần trải phẳng"
+  },
+  {
     terms: ["áo bông"],
     chapters: ["ch-9"],
     where: ["body", "note"],
