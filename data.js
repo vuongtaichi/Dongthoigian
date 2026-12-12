@@ -1089,9 +1089,9 @@ const glossary = [
     // ch-15 only (user): "tiết" is also a common syllable (thời tiết, tiết kiệm)
     chapters: ["ch-15"],
     title: "Tiết",
-    text: ["Bên trái: tiết đeo khi huấn luyện (khi đó không đeo cầu vai).", "Bên phải: tiết đeo ngày lễ."],
+    text: ["Bên trái: tiết đeo khi huấn luyện (không đeo cầu vai).", "Bên phải: tiết đeo ngày lễ (cùng cầu vai)."],
     image: "assets/gloss/tiet.webp",
-    alt: "Hai cặp tiết đỏ có hình súng và dao găm: cặp bên trái có thêm ngôi sao"
+    alt: "Hai cặp tiết đỏ giống nhau có hình súng và dao găm; cặp bên trái có thêm ngôi sao"
   },
   {
     terms: ["áo bông"],

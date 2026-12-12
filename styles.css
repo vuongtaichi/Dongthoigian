@@ -4693,7 +4693,7 @@ body:has(#profileModal:not([hidden])) .chat-widget { visibility: hidden; }
   animation: reminder-in .16s ease-out;
 }
 .gloss-pop[hidden] { display: none; }
-.gloss-pop.gloss-wide { width: min(420px, calc(100vw - 24px)); }
+.gloss-pop.gloss-wide { width: min(480px, calc(100vw - 24px)); }
 /* header stays put; only the body scrolls */
 .gloss-head {
   flex: 0 0 auto;

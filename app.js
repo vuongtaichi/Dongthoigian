@@ -228,7 +228,8 @@
     var body = pop.querySelector('.gloss-body');
     var over = pop.offsetHeight - body.clientHeight + body.scrollHeight - room;
     // width auto + max-height: the browser keeps the picture's own shape (centred by margin auto in styles.css)
-    if (over > 0) { img.style.maxHeight = Math.max(140, img.offsetHeight - over) + 'px'; img.style.width = 'auto'; }
+    // +1: sub-pixel heights round up to a 1px scroll
+    if (over > 0) { img.style.maxHeight = Math.max(90, img.offsetHeight - over - 1) + 'px'; img.style.width = 'auto'; }
   }
   function positionGloss(ev) {
     var pop = document.getElementById('glossPop');
