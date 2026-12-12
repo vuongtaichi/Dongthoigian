@@ -1077,6 +1077,23 @@ const glossary = [
     alt: "Bộ quần áo K03 màu xanh lá: áo dài tay và quần trải phẳng"
   },
   {
+    terms: ["cầu vai"],
+    chapters: ["ch-15"],
+    title: "Cầu vai",
+    text: ["Đeo trong ngày lễ."],
+    image: "assets/gloss/cau-vai.webp",
+    alt: "Bốn chiếc cầu vai nền trắng viền đỏ, có vạch hình chữ V"
+  },
+  {
+    terms: ["tiết"],
+    // ch-15 only (user): "tiết" is also a common syllable (thời tiết, tiết kiệm)
+    chapters: ["ch-15"],
+    title: "Tiết",
+    text: ["Bên trái: tiết đeo khi huấn luyện (khi đó không đeo cầu vai).", "Bên phải: tiết đeo ngày lễ."],
+    image: "assets/gloss/tiet.webp",
+    alt: "Hai cặp tiết đỏ có hình súng và dao găm: cặp bên trái có thêm ngôi sao"
+  },
+  {
     terms: ["áo bông"],
     chapters: ["ch-9"],
     where: ["body", "note"],
